@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teleshop — Smartfonlar, Kitoblar & AI Do‘kon</title>
+  <meta name="description" content="Teleshop: 305+ original smartfonlar, IT va biznes kitoblar, aqlli AI yordamchi va Telegram bot orqali tezkor buyurtma." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-orb orb-3" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar glass-nav" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo" id="logoHomeBtn" aria-label="Teleshop Home">
+        <span class="logo-mark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <path d="M10 18h4"></path>
+            <path d="M12 6v4"></path>
+            <path d="M10 8h4"></path>
+          </svg>
+        </span>
+        <span class="logo-text-wrap">
+          <span class="logo-title">Teleshop</span>
+          <span class="logo-sub" data-i18n="siteTagline">Smartfonlar &amp; Kitoblar</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#catalog" class="nav-link" data-i18n="navCatalog">Katalog</a>
+        <a href="#products" class="nav-link" data-i18n="navProducts">Mahsulotlar / Kitoblar</a>
+        <a href="#ai-assistant" class="nav-link" data-i18n="navAI">AI Yordamchi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-select-wrap">
+          <span class="lang-globe" aria-hidden="true">🌐</span>
+          <select id="langSelect" class="lang-select" aria-label="Select language">
+            <option value="uz">O‘zbekcha (UZ)</option>
+            <option value="en">English (EN)</option>
+            <option value="ru">Русский (RU)</option>
+          </select>
+        </div>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle Dark/Light Theme" title="Dark / Light">
+          <span class="theme-icon-dark">🌙</span>
+          <span class="theme-icon-light">☀️</span>
+        </button>
+
+        <button type="button" id="authTriggerBtn" class="btn btn-outline btn-sm">
+          <span class="auth-dot" id="authDot"></span>
+          <span id="authBtnLabel" data-i18n="navRegister">Registratsiya</span>
+        </button>
+
+        <button type="button" id="cartTriggerBtn" class="btn btn-primary btn-sm cart-btn">
+          <span>🛒</span>
+          <span class="cart-btn-text" data-i18n="navCart">Savat</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+
+        <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#catalog" class="mobile-nav-link" data-i18n="navCatalog">Katalog</a>
+      <a href="#products" class="mobile-nav-link" data-i18n="navProducts">Mahsulotlar / Kitoblar</a>
+      <a href="#ai-assistant" class="mobile-nav-link" data-i18n="navAI">AI Yordamchi</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">Yangi avlod texno-do‘koni • 2026</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">Orzuingizdagi smartfon va eng sara kitoblar bir joyda</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">305+ original smartfon modellari, IT va biznes kitoblar, kuchli Teleshop AI maslahatchisi va Telegram bot orqali tezkor zakaz tizimi.</p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary btn-lg" data-i18n="heroBtnCatalog">Telefonlarni ko‘rish</a>
+            <a href="#ai-assistant" class="btn btn-glass btn-lg" id="heroAskAiBtn">
+              <span>✨</span>
+              <span data-i18n="heroBtnAI">AI dan tavsiya olish</span>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-card glass-card">
+              <strong id="statPhoneCount">305+</strong>
+              <span data-i18n="statPhones">Telefon modellari</span>
+            </div>
+            <div class="stat-card glass-card">
+              <strong id="statBookCount">20+</strong>
+              <span data-i18n="statBooks">Kitob va gadjetlar</span>
+            </div>
+            <div class="stat-card glass-card">
+              <strong>24/7</strong>
+              <span data-i18n="statDelivery">Tezkor Telegram zakaz</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-card glass-card" id="heroFeaturedCard">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smartphones Catalog Section -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="catalogTitle">Smartfonlar Katalogi</h2>
+            <p class="section-subtitle" data-i18n="catalogSubtitle">12 ta global brenddan 305+ original telefon modeli — qidiruv, filtr va saralash bilan</p>
+          </div>
+          <div class="results-pill glass-card" id="catalogCounter">305 / 305</div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="toolbar glass-card">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="phoneSearchInput"
+              class="search-input"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Model, brend, protsessor yoki kamera bo‘yicha qidirish..."
+            />
+            <button type="button" id="clearSearchBtn" class="clear-input-btn hidden" aria-label="Clear search">✕</button>
+          </div>
+
+          <div class="select-controls">
+            <select id="categoryFilter" class="control-select" aria-label="Category filter">
+              <option value="all" data-i18n="catAll">Barcha turlar</option>
+              <option value="flagship" data-i18n="catFlagship">Flagmanlar</option>
+              <option value="camera" data-i18n="catCamera">Kamerafonlar</option>
+              <option value="gaming" data-i18n="catGaming">O‘yin uchun</option>
+              <option value="foldable" data-i18n="catFoldable">Buklanuvchan</option>
+              <option value="budget" data-i18n="catBudget">Hamyonbop</option>
+            </select>
+
+            <select id="sortSelect" class="control-select" aria-label="Sort phones">
+              <option value="featured" data-i18n="sortFeatured">Tavsiya etilgan</option>
+              <option value="price-asc" data-i18n="sortPriceAsc">Narx: Arzondan qimmatga</option>
+              <option value="price-desc" data-i18n="sortPriceDesc">Narx: Qimmatdan arzonga</option>
+              <option value="rating-desc" data-i18n="sortRating">Reyting bo‘yicha</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Brand Pills -->
+        <div class="brand-pills" id="brandPills"></div>
+
+        <!-- Phones Grid -->
+        <div class="cards-grid" id="phonesGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state glass-card hidden" id="phonesEmptyState">
+          <div class="empty-icon">📱</div>
+          <h3 data-i18n="noResultsTitle">Hech narsa topilmadi</h3>
+          <p data-i18n="noResultsText">Qidiruv so‘zingizni yoki brend filtrini o‘zgartirib ko‘ring.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-primary" data-i18n="resetFilters">Filtrlarni tozalash</button>
+        </div>
+
+        <!-- Load More / Pagination -->
+        <div class="pagination-bar" id="paginationBar">
+          <button type="button" id="loadMoreBtn" class="btn btn-glass btn-lg"></button>
+          <button type="button" id="showLessBtn" class="btn btn-outline hidden" data-i18n="showLess">Yig‘ish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Books Section -->
+    <section class="section section-alt" id="products">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="productsTitle">Mahsulotlar &amp; Kitoblar</h2>
+            <p class="section-subtitle" data-i18n="productsSubtitle">Dasturlash, biznes, psixologiya kitoblari va smart gadjetlar — miqdorni (+ / -) bilan boshqaring</p>
+          </div>
+          <div class="pill-group" id="productTypePills">
+            <button type="button" class="filter-pill active" data-prod-filter="all" data-i18n="prodFilterAll">Barchasi</button>
+            <button type="button" class="filter-pill" data-prod-filter="book" data-i18n="prodFilterBook">Kitoblar</button>
+            <button type="button" class="filter-pill" data-prod-filter="gadget" data-i18n="prodFilterGadget">Smart Gadjetlar</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Embedded Teleshop AI Assistant Section -->
+    <section class="section" id="ai-assistant">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" data-i18n="aiSectionTitle">Teleshop AI Yordamchisi</h2>
+            <p class="section-subtitle" data-i18n="aiSectionSubtitle">Byudjet, kamera, o‘yin, kitoblar yoki buyurtma haqida istalgan savol bering — AI katalogdan real modellarni topib beradi.</p>
+          </div>
+        </div>
+
+        <div class="ai-workspace glass-card">
+          <div class="ai-header">
+            <div class="ai-identity">
+              <div class="ai-avatar">🤖</div>
+              <div>
+                <h3 data-i18n="aiTitle">Teleshop AI</h3>
+                <span class="ai-status-text"><span class="online-dot"></span> <span data-i18n="aiStatus">Onlayn • Katalog bo‘yicha ekspert</span></span>
+              </div>
+            </div>
+            <button type="button" id="aiClearBtn" class="btn btn-outline btn-sm" data-i18n="aiClear">Tozalash</button>
+          </div>
+
+          <div class="ai-quick-prompts" id="aiQuickPrompts"></div>
+
+          <div class="ai-messages" id="aiMessages"></div>
+
+          <form class="ai-input-form" id="aiForm">
+            <input
+              type="text"
+              id="aiInput"
+              class="ai-input"
+              data-i18n-placeholder="aiPlaceholder"
+              placeholder="Savolingizni yozing (masalan: 500$ gacha kamera telefon)..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" data-i18n="aiSend">Yuborish</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-title">Teleshop</span>
+        <p data-i18n="footerDesc">Zamonaviy smartfonlar, sara kitoblar va sun’iy intellekt maslahatchisi bir ekotizimda.</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" id="openTgSetupBtn" class="btn btn-outline btn-sm" data-i18n="tgSetupBtn">Telegram Bot Sozlash</button>
+        <span class="footer-copy" data-i18n="footerRights">© 2026 Teleshop. Barcha huquqlar himoyalangan.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI Quick Button -->
+  <button type="button" id="floatingAiBtn" class="floating-ai-btn" aria-label="Open Teleshop AI">
+    <span class="fab-icon">🤖</span>
+    <span class="fab-label">AI</span>
+  </button>
+
+  <!-- Cart & Checkout Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer glass-drawer hidden" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h2 data-i18n="cartTitle">Sizning Savatingiz</h2>
+      <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartBody">
+      <div id="cartItemsList" class="cart-items-list"></div>
+
+      <div class="cart-empty hidden" id="cartEmptyState">
+        <div class="empty-icon">🛒</div>
+        <h3 data-i18n="cartEmptyTitle">Savatingiz hozircha bo‘sh</h3>
+        <p data-i18n="cartEmptyText">Katalogdan yoqqan smartfon yoki kitobni tanlab savatga qo‘shing.</p>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span data-i18n="cartSubtotal">Mahsulotlar summasi</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="summary-row">
+          <span data-i18n="cartDelivery">Yetkazib berish</span>
+          <strong class="text-emerald" data-i18n="cartFree">Bepul</strong>
+        </div>
+        <div class="summary-row summary-total">
+          <span data-i18n="cartTotal">Jami to‘lov</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h3 class="checkout-title" data-i18n="checkoutHeading">Buyurtma ma’lumotlari (Telegram Zakaz)</h3>
+        <div class="form-group">
+          <label for="orderName" data-i18n="fullNameLabel">Ism-familiya *</label>
+          <input type="text" id="orderName" required data-i18n-placeholder="fullNamePh" placeholder="Masalan: Azizbek Karimov" />
+        </div>
+        <div class="form-group">
+          <label for="orderPhone" data-i18n="phoneLabel">Telefon raqam *</label>
+          <input type="tel" id="orderPhone" required data-i18n-placeholder="phonePh" placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label for="orderAddress" data-i18n="addressLabel">Yetkazib berish manzili *</label>
+          <input type="text" id="orderAddress" required data-i18n-placeholder="addressPh" placeholder="Shahar, tuman, ko‘cha, uy..." />
+        </div>
+        <div class="form-group">
+          <label for="orderNote" data-i18n="noteLabel">Izoh (ixtiyoriy)</label>
+          <textarea id="orderNote" rows="2" data-i18n-placeholder="notePh" placeholder="Rang, yetkazish vaqti yoki qo‘shimcha istak..."></textarea>
+        </div>
+
+        <div class="checkout-actions">
+          <button type="submit" id="submitOrderBtn" class="btn btn-primary btn-block" data-i18n="submitOrder">Telegram botga zakaz yuborish</button>
+          <button type="button" id="clearCartBtn" class="btn btn-outline btn-sm btn-block" data-i18n="clearCart">Savatni tozalash</button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Registration / Profile Modal -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 id="authModalTitle" data-i18n="regTitle">Ro‘yxatdan o‘tish</h2>
+        <button type="button" id="closeAuthModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Register Form View -->
+      <form id="registerForm" class="modal-form">
+        <p class="modal-subtitle" data-i18n="regSubtitle">Ma’lumotlaringiz saqlanadi va buyurtma berishda avtomatik to‘ldiriladi</p>
+        <div class="form-group">
+          <label for="regName" data-i18n="fullNameLabel">Ism-familiya *</label>
+          <input type="text" id="regName" required data-i18n-placeholder="fullNamePh" placeholder="Masalan: Azizbek Karimov" />
+        </div>
+        <div class="form-group">
+          <label for="regPhone" data-i18n="phoneLabel">Telefon raqam *</label>
+          <input type="tel" id="regPhone" required data-i18n-placeholder="phonePh" placeholder="+998 90 123 45 67" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail" data-i18n="emailLabel">Email manzil *</label>
+          <input type="email" id="regEmail" required data-i18n-placeholder="emailPh" placeholder="azizbek@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword" data-i18n="passwordLabel">Parol *</label>
+          <input type="password" id="regPassword" required minlength="6" data-i18n-placeholder="passwordPh" placeholder="Kamida 6 ta belgi" />
+        </div>
+        <div class="form-group">
+          <label for="regAddress" data-i18n="addressLabel">Yetkazib berish manzili *</label>
+          <input type="text" id="regAddress" required data-i18n-placeholder="addressPh" placeholder="Shahar, tuman, ko‘cha, uy..." />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="regSubmit">Ro‘yxatdan o‘tish</button>
+      </form>
+
+      <!-- Logged-in Profile View -->
+      <div id="profileView" class="profile-view hidden">
+        <div class="profile-hero">
+          <div class="profile-avatar" id="profileAvatar">A</div>
+          <div>
+            <h3 id="profileNameDisplay">User</h3>
+            <span class="profile-badge" data-i18n="profileBadge">Tasdiqlangan foydalanuvchi</span>
+          </div>
+        </div>
+        <div class="profile-details">
+          <div class="profile-row"><span>📞</span><span id="profilePhoneDisplay"></span></div>
+          <div class="profile-row"><span>✉️</span><span id="profileEmailDisplay"></span></div>
+          <div class="profile-row"><span>📍</span><span id="profileAddressDisplay"></span></div>
+          <div class="profile-row"><span>📦</span><span><span data-i18n="profileOrdersCount">Yuborilgan buyurtmalar</span>: <strong id="profileOrdersCount">0</strong></span></div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-block" data-i18n="logoutBtn">Tizimdan chiqish (Logout)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal-card modal-lg glass-card">
+      <div class="modal-header">
+        <h2 id="detailModalTitle">Model</h2>
+        <button type="button" id="closeDetailModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="detailModalBody" class="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Telegram Bot Local Test Setup Modal -->
+  <div class="modal-backdrop hidden" id="tgModal">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 data-i18n="tgModalTitle">Telegram Bot &amp; Vercel Sozlamasi</h2>
+        <button type="button" id="closeTgModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="tgSetupForm" class="modal-form">
+        <p class="modal-subtitle" data-i18n="tgModalDesc">Vercel’da BOT_TOKEN va CHAT_ID Environment Variables sifatida saqlanadi. Lokal test uchun esa bu yerga vaqtincha kiritishingiz mumkin:</p>
+        <div class="form-group">
+          <label for="tgTokenInput">BOT_TOKEN</label>
+          <input type="text" id="tgTokenInput" data-i18n-placeholder="tgTokenPh" placeholder="7123456789:AAH..." />
+        </div>
+        <div class="form-group">
+          <label for="tgChatInput">CHAT_ID</label>
+          <input type="text" id="tgChatInput" data-i18n-placeholder="tgChatPh" placeholder="123456789" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" data-i18n="tgSaveLocal">Lokal test uchun saqlash</button>
+          <button type="button" id="tgClearLocalBtn" class="btn btn-outline" data-i18n="tgClearLocal">Tozalash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
